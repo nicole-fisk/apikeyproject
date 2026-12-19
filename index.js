@@ -1,6 +1,6 @@
 function displayMovies (movies) {
   const movieResults = movies.map((movie) => {
-    const poster = movie.Poster !== 'N/A' ? movie.Poster ; '';
+const poster = movie.Poster !== 'N/A' ? movie.Poster : '';
 
     return '
     <div class="movie-card">
