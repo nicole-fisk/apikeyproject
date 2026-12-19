@@ -2,12 +2,12 @@ function displayMovies (movies) {
   const movieResults = movies.map((movie) => {
 const poster = movie.Poster !== 'N/A' ? movie.Poster : '';
 
-    return '
+    return ``
     <div class="movie-card">
     ${poster ?' <img class="movie-card__img" src="${poster}" alt="${movie.Title}"> : '<div class="movie-card__poster-"
       <h2 class="movie-card__title">${movie.Title}</h2>
       <p class="movie-card__year">${movie.Year}</p>
-      ';
+      ``;
   }).join('');}
 
 const UserListEl = document.querySelector('.user-list');
