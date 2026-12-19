@@ -17,6 +17,7 @@ async function main(search = "marvel") {
   const data = await response.json();
   console.log(data);
   displayMovies(data.Search);
+  document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
 }
 
 main();
