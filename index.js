@@ -16,6 +16,7 @@ async function main() {
   const response = await fetch("https://www.omdbapi.com/?apikey=906ef40c&s=marvel");
   const data = await response.json();
   console.log(data);
+  displayMovies(data.Search);
 }
 
 main();
