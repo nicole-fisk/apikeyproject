@@ -12,11 +12,19 @@ function displayMovies(movies) {
   document.querySelector("#moviesGrid").innerHTML = movieResults;
 }
 
-async function main() {
-  const response = await fetch("https://www.omdbapi.com/?apikey=906ef40c&s=marvel");
+async function main(search = "marvel") {
+  const response = await fetch(`https://www.omdbapi.com/?apikey=906ef40c&s=${encodeURIComponent(search)}`);
   const data = await response.json();
   console.log(data);
   displayMovies(data.Search);
 }
 
 main();
+ 
+document.querySelector("#searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const search = document.querySelector("#searchInput").value;
+
+  main(search);
+});
