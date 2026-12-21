@@ -25,7 +25,10 @@ async function main(search = "marvel") {
       );
       displayMovies(sortedMovies);
     } else {
-      displayMovies(movies);
+      displayMovies(movies);} else if (event.target.value === "newest") {
+  displayMovies([...movies].sort((a, b) => parseInt(b.Year) - parseInt(a.Year)));
+} else if (event.target.value === "oldest") {
+  displayMovies([...movies].sort((a, b) => parseInt(a.Year) - parseInt(b.Year)));
     }
   };
   document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
