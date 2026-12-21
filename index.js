@@ -1,4 +1,8 @@
 function displayMovies(movies) {
+    if (movies.length === 0) {
+    document.querySelector("#moviesGrid").textContent = "No movies found";
+    return;
+  }
   const movieResults = movies.map((movie) => {
     return `
       <div class="movie-card">
