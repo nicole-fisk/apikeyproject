@@ -24,11 +24,18 @@ async function main(search = "marvel") {
         a.Title.localeCompare(b.Title),
       );
       displayMovies(sortedMovies);
+    } else if (event.target.value === "z-a") {
+      displayMovies([...movies].sort((a, b) => b.Title.localeCompare(a.Title)));
+    } else if (event.target.value === "newest") {
+      displayMovies(
+        [...movies].sort((a, b) => parseInt(b.Year) - parseInt(a.Year)),
+      );
+    } else if (event.target.value === "oldest") {
+      displayMovies(
+        [...movies].sort((a, b) => parseInt(a.Year) - parseInt(b.Year)),
+      );
     } else {
-      displayMovies(movies);} else if (event.target.value === "newest") {
-  displayMovies([...movies].sort((a, b) => parseInt(b.Year) - parseInt(a.Year)));
-} else if (event.target.value === "oldest") {
-  displayMovies([...movies].sort((a, b) => parseInt(a.Year) - parseInt(b.Year)));
+      displayMovies(movies);
     }
   };
   document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
