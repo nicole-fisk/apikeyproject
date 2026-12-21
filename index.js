@@ -16,7 +16,18 @@ async function main(search = "marvel") {
   const response = await fetch(`https://www.omdbapi.com/?apikey=906ef40c&s=${encodeURIComponent(search)}`);
   const data = await response.json();
   console.log(data);
-  displayMovies(data.Search);
+  const movies = data.Search || [];
+  displayMovies(movies);
+  document.querySelector("#sortSelect").onchange = (event) => {
+    if (event.target.value === "a-z") {
+      const sortedMovies = [...movies].sort((a, b) =>
+        a.Title.localeCompare(b.Title),
+      );
+      displayMovies(sortedMovies);
+    } else {
+      displayMovies(movies);
+    }
+  };
   document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
 }
 
