@@ -18,6 +18,7 @@ function displayMovies(movies) {
 
 async function main(search = "marvel") {
   const response = await fetch(`https://www.omdbapi.com/?apikey=906ef40c&s=${encodeURIComponent(search)}`);
+  document.querySelector("#moviesGrid").innerHTML = "Loading...";
   const data = await response.json();
   console.log(data);
   const movies = data.Search || [];
