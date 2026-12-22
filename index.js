@@ -39,11 +39,11 @@ async function main(search = "marvel") {
       displayMovies(
         [...movies].sort((a, b) => parseInt(a.Year) - parseInt(b.Year)),
       );
-    } else {
-      displayMovies(movies);
-    }
-  };
-  document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
+} else if (event.target.value === "after-2010") {
+  const filteredMovies = movies.filter(movie => parseInt(movie.Year) > 2010);
+  displayMovies(filteredMovies);
+} else {
+  displayMovies(movies);
 }
 
 main();
