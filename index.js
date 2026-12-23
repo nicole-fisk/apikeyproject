@@ -6,7 +6,7 @@ function displayMovies(movies) {
   const movieResults = movies.map((movie) => {
     return `
       <div class="movie-card">
-        <img class="movie-card__img" src="${movie.Poster === 'N/A' ? './assets/placeholder.png' : movie.Poster}">
+        <img class="movie-card__img" src="${movie.Poster === 'N/A' ? 'assets/bg-movie-blur.png' : movie.Poster}">
         <h2 class="movie-card__title">${movie.Title}</h2>
         <p class="movie-card__year">${movie.Year}</p>
       </div>
