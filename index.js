@@ -18,6 +18,7 @@ function displayMovies(movies) {
 
 async function main(search = "marvel") {
   document.querySelector("#moviesGrid").innerHTML = "Loading...";
+  try{
   const response = await fetch(`https://www.omdbapi.com/?apikey=906ef40c&s=${encodeURIComponent(search)}`);
   const data = await response.json();
   console.log(data);
@@ -47,6 +48,8 @@ async function main(search = "marvel") {
 }
   };
   document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
+}} catch (error) {
+  console.error("Error fetching movies:", error);
 }
 
 main();
