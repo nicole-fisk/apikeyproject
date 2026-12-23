@@ -48,8 +48,9 @@ async function main(search = "marvel") {
 }
   };
   document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
-}} catch (error) {
+} catch (error) {
   console.error("Error fetching movies:", error);
+}
 }
 
 main();
