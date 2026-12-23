@@ -45,6 +45,9 @@ async function main(search = "marvel") {
 } else {
   displayMovies(movies);
 }
+  };
+  document.querySelector("#resultsInfo").textContent = `Showing: ${search}`;
+}
 
 main();
  
